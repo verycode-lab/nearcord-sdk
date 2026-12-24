@@ -1,0 +1,73 @@
+{
+    "name": "@nearcord/sdk",
+    "version": "0.1.1",
+    "description": "Zero-dependency Post-Quantum E2E (X25519 + ML-KEM-768, Ed25519 + ML-DSA-65) TypeScript/WASM SDK for Nearcord (Web, Node 22+, Bun, Steam Deck)",
+    "keywords": [
+        "ai-sdk",
+        "e2e",
+        "ml-kem-768",
+        "nearcord",
+        "post-quantum",
+        "wasm",
+        "websocket"
+    ],
+    "homepage": "https://nearcord.com/docs",
+    "bugs": {
+        "url": "https://github.com/verycode-lab/nearcord-sdk/issues"
+    },
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/verycode-lab/nearcord-sdk.git",
+        "directory": "js"
+    },
+    "files": [
+        "dist",
+        "wasm/nearcord_proto.wasm",
+        "README.md",
+        "LICENSE"
+    ],
+    "type": "module",
+    "sideEffects": false,
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js"
+        },
+        "./node": {
+            "types": "./dist/node.d.ts",
+            "import": "./dist/node.js"
+        },
+        "./wasm": {
+            "types": "./dist/wasm.d.ts",
+            "import": "./dist/wasm.js"
+        },
+        "./wasm/nearcord_proto.wasm": "./wasm/nearcord_proto.wasm"
+    },
+    "scripts": {
+        "sync:wasm": "node scripts/sync-wasm.mjs --if-present",
+        "typecheck": "tsc --noEmit",
+        "lint": "oxlint src test scripts",
+        "lint:fix": "oxlint src test scripts --fix",
+        "format": "oxfmt --write",
+        "format:check": "oxfmt --check",
+        "knip": "knip",
+        "build": "node scripts/sync-wasm.mjs --if-present && rm -rf dist && tsc -p tsconfig.build.json && node scripts/esm-declarations.mjs",
+        "test": "node --test test/*.test.ts",
+        "check": "npm run typecheck && npm run lint && npm run format:check && npm run build && npm run knip && npm test && node scripts/check-package.mjs",
+        "smoke:live": "node scripts/live-smoke.mjs"
+    },
+    "dependencies": {},
+    "devDependencies": {
+        "@types/node": "^22.15.0",
+        "knip": "6.55.0",
+        "oxfmt": "0.82.0",
+        "oxlint": "1.97.0",
+        "typescript": "^5.8.3"
+    },
+    "engines": {
+        "node": ">=22.0.0"
+    }
+}
